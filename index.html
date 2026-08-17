@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>QR Code Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div>
+        <h1>QR Code Generator</h1>
+        <p>Generate QR codes locally in your browser. Your QR payload is not uploaded to a QR service.</p>
+      </div>
+      <div class="privacy-badge" aria-label="Privacy status">LOCAL GENERATION</div>
+    </header>
+
+    <section class="layout" aria-label="QR code generator">
+      <div class="panel controls-panel">
+        <div class="field">
+          <label for="payload">Text or URL</label>
+          <textarea id="payload" rows="8" spellcheck="false" placeholder="https://example.com">https://example.com</textarea>
+          <div class="field-meta"><span id="byteCount">0 bytes</span><span id="inputType">Plain text</span></div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="ecc">Error correction</label>
+            <select id="ecc">
+              <option value="L">Low (L)</option>
+              <option value="M" selected>Medium (M)</option>
+              <option value="Q">Quartile (Q)</option>
+              <option value="H">High (H)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="size">PNG size</label>
+            <select id="size">
+              <option value="512" selected>512 × 512</option>
+              <option value="1024">1024 × 1024</option>
+              <option value="2048">2048 × 2048</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="border">Quiet zone</label>
+            <select id="border">
+              <option value="4" selected>4 modules (recommended)</option>
+              <option value="6">6 modules</option>
+              <option value="8">8 modules</option>
+              <option value="2">2 modules</option>
+              <option value="0">0 modules</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="boost">ECC boost</label>
+            <select id="boost">
+              <option value="true" selected>On</option>
+              <option value="false">Off</option>
+            </select>
+          </div>
+        </div>
+
+        <details class="advanced">
+          <summary>Advanced options</summary>
+          <div class="advanced-grid">
+            <div class="field">
+              <label for="minVersion">Minimum version</label>
+              <input id="minVersion" type="number" min="1" max="40" value="1">
+            </div>
+            <div class="field">
+              <label for="maxVersion">Maximum version</label>
+              <input id="maxVersion" type="number" min="1" max="40" value="40">
+            </div>
+            <div class="field">
+              <label for="mask">Mask</label>
+              <select id="mask">
+                <option value="-1" selected>Automatic</option>
+                <option value="0">0</option><option value="1">1</option>
+                <option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option>
+                <option value="6">6</option><option value="7">7</option>
+              </select>
+            </div>
+            <div class="field color-field">
+              <label for="darkColor">Dark color</label>
+              <input id="darkColor" type="color" value="#000000">
+            </div>
+            <div class="field color-field">
+              <label for="lightColor">Light color</label>
+              <input id="lightColor" type="color" value="#ffffff">
+            </div>
+          </div>
+          <p class="hint">For maximum scanning reliability, keep high contrast and a quiet zone of at least 4 modules.</p>
+        </details>
+
+        <div class="actions primary-actions">
+          <button id="generateBtn" type="button" class="button primary">Generate</button>
+          <button id="clearBtn" type="button" class="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="panel output-panel">
+        <div class="preview-wrap">
+          <button id="qrClickTarget" class="qr-click-target" type="button" title="Open encoded URL" aria-label="QR code preview. Click to open the encoded URL when applicable.">
+            <canvas id="qrCanvas" width="512" height="512" aria-label="Generated QR code"></canvas>
+          </button>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite">Ready.</div>
+
+        <div class="actions output-actions">
+          <button id="copyBtn" type="button" class="button primary">Copy PNG</button>
+          <button id="downloadPngBtn" type="button" class="button">Download PNG</button>
+          <button id="downloadSvgBtn" type="button" class="button">Download SVG</button>
+          <button id="testBtn" type="button" class="button">Verify / Open</button>
+        </div>
+
+        <dl class="stats" aria-label="QR code details">
+          <div><dt>Version</dt><dd id="statVersion">—</dd></div>
+          <div><dt>Modules</dt><dd id="statModules">—</dd></div>
+          <div><dt>ECC used</dt><dd id="statEcc">—</dd></div>
+          <div><dt>Mask</dt><dd id="statMask">—</dd></div>
+        </dl>
+
+        <div id="verifyResult" class="verify-result" hidden></div>
+      </div>
+    </section>
+
+
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
