@@ -1,5 +1,9 @@
 # QR Code Generator
 
+<p align="center">
+  <img src="assets/deployment-qr.png" alt="QR code that opens the deployed website" width="220">
+</p>
+
 A small static QR-code generator that runs in the browser.
 
 ## Features

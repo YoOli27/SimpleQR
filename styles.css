@@ -76,9 +76,9 @@ textarea:focus, select:focus, input[type="number"]:focus, button:focus-visible {
 .button:disabled { opacity: .45; cursor: not-allowed; }
 
 .preview-wrap { min-height: 390px; display: grid; place-items: center; background: #f4f4f4; border: 1px solid #ddd; padding: 22px; }
-.qr-click-target { border: 0; padding: 0; margin: 0; background: transparent; cursor: default; }
+.qr-click-target { border: 0; padding: 0; margin: 0; background: transparent; cursor: default; width: 100%; display: flex; justify-content: center; align-items: center; }
 .qr-click-target.openable { cursor: pointer; }
-#qrCanvas { display: block; width: min(100%, 420px); height: auto; image-rendering: pixelated; background: #fff; }
+#qrCanvas { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; image-rendering: pixelated; background: #fff; }
 
 .status { min-height: 22px; color: #444; font-size: 13px; line-height: 1.45; }
 .status.error { color: #a00000; }
